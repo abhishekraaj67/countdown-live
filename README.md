@@ -1,25 +1,40 @@
 # Countdown Live
 
-Reusable premium countdown dashboard for landscape (16:9) live streams.
-Stage is locked to 16:9 — perfect for 1920x1080 fullscreen, no vertical/Shorts crop.
-Flip-card clock by default, minimal black-gold design, BGM + ambience only (no SFX).
+Reusable premium countdown dashboard for live streams. Live: https://countdown-live.bholu12.workers.dev/
 
-## Timer styles (6)
+## Architecture
 
-Switch on the page or with `?style=`: `flip` (default), `neon`, `minimal`, `gold`, `ring`, `led`.
+```
+index.html            Sirf structure (markup) — style/script alag files me
+css/
+  countdown.css       Base + stage, Top 5 cards, menu, ticker
+  home.css            Home page (mobile vertical, PC wide grid)
+  timer-styles.css    Clock + 6 timer styles (flip/neon/minimal/gold/ring/led)
+js/
+  config.js           Presets/config — naya event yahan badlo
+  home.js             Home page cards + routing
+  countdown.js        Clock build + tick + finale-live elapsed fix
+  votes.js            Top 5 cards + live badhte votes (unofficial trend)
+  menu.js             Style switcher + hamburger menu + fullscreen/live mode
+  sound.js            BGM + ambience + white noise (SFX nahi)
+assets/
+  logo.svg            Logo/favicon
+  manifest.json       PWA manifest (fullscreen landscape)
+```
 
-Live: https://countdown-live.bholu12.workers.dev/
+Scripts classic (module nahi) hain, load order index.html me hai:
+config → home → countdown → votes → menu → sound. Shared state
+(PRESETS, q, eventName, P, $) global hai — naya module jodo to order dhyaan rakho.
 
-## Presets
+## Use
 
-- `?event=bigg-boss` (default) — Grand Finale countdown with Top 5 photo + name + voting trend numbers.
-  Figures are unofficial reported trends, labelled on screen; official voting is closed.
-- `?event=new-year` — New Year 2027 countdown.
-- `?event=pomodoro` — Pomodoro study timer, 25/5, long break after 4 cycles.
-  Custom: `&focus=50&break=10&long=20`
-- `?event=timer&minutes=10` — normal countdown timer.
-- White Noise button on every preset; Sound button plays BGM + ambience.
+- Home: `/` — event choose karo
+- Bigg Boss Finale: `/?event=bigg-boss` (votes unofficial trend, official result nahi)
+- New Year: `/?event=new-year`
+- Pomodoro: `/?event=pomodoro` (`&focus=50&break=10&long=20`)
+- Timer: `/?event=timer&minutes=10`
+- Timer style: `&style=flip|neon|minimal|gold|ring|led`
+- Live stream saaf screen: `&live=1` (controls hide)
 
-## New event
-
-Edit `PRESETS` at the top of the script in `index.html`: title, targetIST, items.
+Countdown zero ke baad clock elapsed "Finale Live" timer ban jata hai,
+votes freeze ho jate hain.

@@ -1,0 +1,28 @@
+/* Home page: mobile vertical, PC wide grid */
+/* ===== HOME PAGE: mobile vertical, PC wide grid ===== */
+#home{display:none}
+body.home{overflow:auto;align-items:flex-start}
+body.home #stage,body.home #rotateHint{display:none!important}
+body.home #home{display:block;width:100%;min-height:100dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+ background:radial-gradient(85% 45% at 50% -8%,rgba(212,175,55,.24),transparent 62%),linear-gradient(180deg,#0d0a05,#070503 70%,#0a0704);
+ padding:calc(22px + env(safe-area-inset-top)) clamp(16px,4vw,56px) calc(34px + env(safe-area-inset-bottom))}
+.home-inner{max-width:1180px;margin:0 auto}
+.home-brand{display:flex;align-items:center;gap:14px}
+.home-brand .logo{width:54px;height:54px}
+.home-brand .wordmark{font-size:22px}
+.home-brand .wordmark small{font-size:11px;margin-top:5px}
+.home-h{font-family:Archivo,Hind,sans-serif;font-weight:900;text-transform:uppercase;line-height:1.05;
+ font-size:clamp(30px,5.2vw,58px);margin:34px 0 8px;
+ background:linear-gradient(180deg,#fff3c4,#f6e27a 55%,#c9a227);-webkit-background-clip:text;background-clip:text;color:transparent}
+.home-sub{color:#d8c69a;font-size:clamp(15px,1.6vw,19px);margin-bottom:28px}
+.home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.home-card{text-align:left;white-space:normal;min-height:0;border-radius:20px;padding:24px 22px;cursor:pointer;
+ background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.018));
+ border:1px solid rgba(212,175,55,.38);color:#f7ecd2;
+ box-shadow:0 .8cqw 2cqw rgba(0,0,0,.5),inset 0 1px 0 rgba(255,243,196,.14);transition:.2s}
+.home-card:hover{border-color:rgba(246,226,122,.95);transform:translateY(-3px);background:linear-gradient(180deg,rgba(212,175,55,.14),rgba(255,255,255,.02))}
+.home-card .ic{font-size:34px;line-height:1;display:block;margin-bottom:14px}
+.home-card .t{font-family:Archivo,Hind,sans-serif;font-weight:800;font-size:21px;color:#fff6dd;display:block;line-height:1.2}
+.home-card .d{color:#c9b98d;font-size:15px;font-weight:500;display:block;margin-top:7px;line-height:1.45}
+.home-card .go{color:#f6e27a;font-weight:700;font-size:14px;display:block;margin-top:16px;letter-spacing:.08em;text-transform:uppercase}
+.home-foot{color:#a89468;font-size:13px;margin-top:26px;text-align:center}
