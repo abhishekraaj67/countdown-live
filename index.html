@@ -57,6 +57,50 @@ button.on{background:rgba(212,175,55,.25)}
 .panel label{color:#c9b98d;font-weight:600;font-size:clamp(11px,.9vw,17px)}
 .panel input{width:5vw;min-width:64px;background:rgba(255,255,255,.05);border:1px solid rgba(212,175,55,.55);
 border-radius:999px;color:#fff3c4;padding:.4vw .8vw;font:700 clamp(11px,.9vw,17px) Hind,sans-serif;text-align:center}
+
+/* ===== 6 timer styles (flip default) ===== */
+#styleBar{display:flex;gap:.45vw;justify-content:center;margin-top:.5%}
+#styleBar button{padding:.28vw .9vw;font-size:clamp(10px,.8vw,15px);opacity:.75}
+#styleBar button.on{opacity:1;background:rgba(212,175,55,.28)}
+/* 2 Neon ring glow */
+#clock.style-neon .digit{background:rgba(10,14,20,.85);border:2px solid #37e0ff;border-radius:50%;aspect-ratio:1;
+box-shadow:0 0 1.6vw rgba(55,224,255,.65),inset 0 0 1.2vw rgba(55,224,255,.35)}
+#clock.style-neon .digit::after{display:none}
+#clock.style-neon .digit span{color:#d9fbff;text-shadow:0 0 1.4vw rgba(55,224,255,.95)}
+#clock.style-neon .colon{color:#37e0ff;text-shadow:0 0 1.2vw rgba(55,224,255,.9)}
+#clock.style-neon .ulabel{color:#8fe9ff}
+/* 3 Minimal plain */
+#clock.style-minimal .digit{background:none;border:none;box-shadow:none;width:auto;aspect-ratio:auto}
+#clock.style-minimal .digit::after{display:none}
+#clock.style-minimal .digit span{font-weight:800;color:#fff8e1;text-shadow:none;font-size:clamp(40px,5.6vw,108px)}
+#clock.style-minimal .colon{color:#c9b98d}
+#clock.style-minimal .digits{gap:.1vw}
+/* 4 Gold boxes solid */
+#clock.style-gold .digit{background:linear-gradient(160deg,#f6e27a,#c9a227 55%,#8a6d14);border:1px solid #ffe98a;border-radius:.5vw;
+box-shadow:0 .7vw 2vw rgba(212,175,55,.4)}
+#clock.style-gold .digit::after{background:rgba(90,64,0,.35);box-shadow:none}
+#clock.style-gold .digit span{color:#241a02;text-shadow:none}
+#clock.style-gold .colon{color:#f6e27a}
+/* 5 Circular progress ring */
+#clock.style-ring .unit{position:relative}
+#clock.style-ring .digits{position:relative;width:11.5vw;max-width:220px;aspect-ratio:1;border-radius:50%;align-items:center;justify-content:center;
+background:conic-gradient(#f6e27a calc(var(--p,0)*1turn),rgba(255,255,255,.08) 0)}
+#clock.style-ring .digits::before{content:"";position:absolute;inset:.55vw;border-radius:50%;background:#0d0a05}
+#clock.style-ring .digit{background:none;border:none;box-shadow:none;width:auto;aspect-ratio:auto;z-index:1}
+#clock.style-ring .digit::after{display:none}
+#clock.style-ring .digit span{font-size:clamp(30px,3.6vw,70px)}
+#clock.style-ring .colon{display:none}
+#clock.style-ring .ulabel{margin-top:.4vw}
+/* 6 Digital LED */
+#clock.style-led{background:#050505;border:1px solid rgba(255,70,70,.35);border-radius:1vw;padding:1vw 1.6vw;
+box-shadow:inset 0 0 2.4vw rgba(255,0,0,.18),0 0 1.6vw rgba(255,0,0,.15)}
+#clock.style-led .digit{background:none;border:none;box-shadow:none;width:auto;aspect-ratio:auto}
+#clock.style-led .digit::after{display:none}
+#clock.style-led .digit span{font-family:"Courier New",monospace;font-weight:700;color:#ff3b30;letter-spacing:.04em;
+text-shadow:0 0 .5vw rgba(255,59,48,.95),0 0 1.6vw rgba(255,59,48,.6);font-size:clamp(38px,5.2vw,100px)}
+#clock.style-led .colon{color:#ff3b30;text-shadow:0 0 1vw rgba(255,59,48,.9)}
+#clock.style-led .ulabel{color:#ff8a80}
+#clock.style-led .digits{gap:.15vw}
 .hidden{display:none!important}
 </style></head><body>
 <main id="stage">
@@ -68,6 +112,7 @@ border-radius:999px;color:#fff3c4;padding:.4vw .8vw;font:700 clamp(11px,.9vw,17p
   <section class="cards" id="cards"></section>
   <div class="note" id="note"></div>
   <div class="small" id="small"></div>
+  <div id="styleBar"></div>
   <div class="controls">
     <span class="panel" id="panel"><label id="panelLabel">Minutes</label><input id="panelInput" type="number" min="1" value="10"></span>
     <button id="startBtn" class="hidden">Start</button>
@@ -122,6 +167,8 @@ function setClock(totalSec){
   const d=Math.floor(totalSec/86400),h=Math.floor(totalSec%86400/3600),
         m=Math.floor(totalSec%3600/60),s=totalSec%60;
   const vals=units.length===4?[d,h,m,s]:[h,m,s];
+  const fracs=units.length===4?[d/30,h/24,m/60,s/60]:[h/24,m/60,s/60];
+  document.querySelectorAll("#clock .unit").forEach((u,i)=>u.style.setProperty("--p",Math.min(1,fracs[i]||0)));
   vals.forEach((v,i)=>{const str=String(v).padStart(units[i].length,"0");
     units[i].forEach((span,k)=>{if(span.textContent!==str[k]){span.textContent=str[k];
       const box=span.parentElement;box.classList.remove("flip");void box.offsetWidth;box.classList.add("flip");}});});
@@ -198,6 +245,22 @@ if(mode==="bigg-boss"||mode==="new-year"){
   };
 }
 tick();
+
+
+// ===== Timer style switcher: 6 styles, ?style=flip|neon|minimal|gold|ring|led =====
+const STYLES=[["flip","Flip Card"],["neon","Neon Ring"],["minimal","Minimal"],["gold","Gold Box"],["ring","Progress Ring"],["led","Digital LED"]];
+let curStyle=STYLES.some(s=>s[0]===q.get("style"))?q.get("style"):"flip";
+function applyStyle(name){
+  curStyle=name;
+  clockEl.className="style-"+name;
+  document.querySelectorAll("#styleBar button").forEach(b=>b.classList.toggle("on",b.dataset.style===name));
+  const u=new URL(location.href);u.searchParams.set("style",name);history.replaceState(null,"",u);
+}
+STYLES.forEach(([id,label])=>{
+  const b=document.createElement("button");b.textContent=label;b.dataset.style=id;
+  b.onclick=()=>applyStyle(id);$("styleBar").appendChild(b);
+});
+applyStyle(curStyle);
 
 // Sound: BGM (soft ambient pad) + ambience, SFX bilkul nahi. White noise alag button.
 let AC=null,bgmNodes=null,noiseNodes=null;

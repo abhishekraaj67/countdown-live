@@ -2,7 +2,11 @@
 
 Reusable premium countdown dashboard for landscape (16:9) live streams.
 Stage is locked to 16:9 — perfect for 1920x1080 fullscreen, no vertical/Shorts crop.
-Flip-style digit-box clock, minimal black-gold design, BGM + ambience only (no SFX).
+Flip-card clock by default, minimal black-gold design, BGM + ambience only (no SFX).
+
+## Timer styles (6)
+
+Switch on the page or with `?style=`: `flip` (default), `neon`, `minimal`, `gold`, `ring`, `led`.
 
 Live: https://countdown-live.bholu12.workers.dev/
 
