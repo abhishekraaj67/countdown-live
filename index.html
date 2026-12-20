@@ -339,6 +339,7 @@ if(P.items.length){
     requestAnimationFrame(render);
   })(t0);
   setTimeout(function bump(){
+    if(window.__freezeVotes)return;
     state.forEach((s,i)=>{
       // Har contestant ko uske size ke hisaab se chhota random increment
       let inc=Math.round(s.cur*(0.00002+Math.random()*0.00006));
@@ -366,7 +367,24 @@ function phaseText(){
 }
 function tick(){
   if(mode==="bigg-boss"||mode==="new-year"){
-    setClock((new Date(P.targetIST)-Date.now())/1000);
+    const diff=(new Date(P.targetIST)-Date.now())/1000;
+    if(diff>0){setClock(diff);}
+    else{
+      // Zero ke baad clock atke nahi: elapsed timer (kitni der ho gayi)
+      setClock(-diff);
+      if(!window.__liveSwitched){
+        window.__liveSwitched=true;window.__freezeVotes=true;
+        if(mode==="bigg-boss"){
+          $("phase").textContent="🔴 Finale Live";
+          $("sub").textContent="Grand Finale LIVE chal raha hai";
+          $("ticker").innerHTML="<span>Grand Finale LIVE chal raha hai &nbsp;◆&nbsp; Winner kaun hoga? Comment me naam likho — Qazi · Scout · Yung · Gullu · Arishfa &nbsp;◆&nbsp; Ye unofficial trend hai, official result nahi</span>";
+        }else{
+          $("phase").textContent="🎆 Happy New Year 2027";
+          $("sub").textContent="Naya saal shuru ho gaya hai";
+          $("ticker").innerHTML="<span>Happy New Year 2027 &nbsp;◆&nbsp; Naya saal, nayi shuruaat &nbsp;◆&nbsp; Happy New Year 2027</span>";
+        }
+      }
+    }
   }else if(running){
     remaining=(deadline-Date.now())/1000;
     if(remaining<=0){
