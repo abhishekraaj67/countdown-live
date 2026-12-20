@@ -3,8 +3,8 @@
 const PRESETS={
  "bigg-boss":{kicker:"Countdown Live",title:"Bigg Boss 20 Grand Finale",sub:"Aaj raat 9:00 PM IST · JioHotstar",
   targetIST:"2026-12-20T21:00:00+05:30",
-  note:"UNOFFICIAL TREND — official result nahi · Unofficial poll hai, official voting band ho chuki hai",
-  small:"Voting trend: News18, 20 Dec subah 6 baje ki reported unofficial figures",
+  note:"",
+  small:"",
   items:[
    {name:"Qazi Touqeer",votes:392240000,img:"https://assets.telegraphindia.com/abp/2023/Mar/1679797557_17.jpg"},
    {name:"ScoutOP",votes:374815000,img:"https://akm-img-a-in.tosshub.com/aajtak/images/photo_gallery/202609/bigg_boss_21_0.jpg"},

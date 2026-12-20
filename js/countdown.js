@@ -3,7 +3,7 @@ const P=PRESETS[eventName];
 const $=id=>document.getElementById(id);
 $("kicker").textContent=P.kicker;$("kickerSub").textContent=P.kicker.replace("Countdown Live","").replace("·","").trim()||"Live Countdown";$("title").textContent=P.title;$("sub").textContent=P.sub;
 $("note").textContent=P.note||"";
-if(eventName==="bigg-boss")$("ticker").innerHTML="<span>Comment me apne favourite ka naam likho — Qazi · Scout · Yung · Gullu · Arishfa &nbsp;◆&nbsp; Grand Finale aaj raat 9:00 PM &nbsp;◆&nbsp; Ye unofficial poll hai, official voting band ho chuki hai &nbsp;◆&nbsp; Comment me apne favourite ka naam likho</span>";$("small").textContent=P.small||"";
+if(eventName==="bigg-boss")$("ticker").innerHTML="<span>Comment me apne favourite ka naam likho — Qazi · Scout · Yung · Gullu · Arishfa &nbsp;◆&nbsp; Grand Finale aaj raat 9:00 PM &nbsp;◆&nbsp; Comment me apne favourite ka naam likho</span>";$("small").textContent=P.small||"";
 
 // Flip digit clock: HH : MM : SS (+ DD jab 24 ghante se zyada)
 const clockEl=$("clock");let units=[];
@@ -52,7 +52,7 @@ function tick(){
         if(mode==="bigg-boss"){
           $("phase").textContent="🔴 Finale Live";
           $("sub").textContent="Grand Finale LIVE chal raha hai";
-          $("ticker").innerHTML="<span>Grand Finale LIVE chal raha hai &nbsp;◆&nbsp; Winner kaun hoga? Comment me naam likho — Qazi · Scout · Yung · Gullu · Arishfa &nbsp;◆&nbsp; Ye unofficial trend hai, official result nahi</span>";
+          $("ticker").innerHTML="<span>Grand Finale LIVE chal raha hai &nbsp;◆&nbsp; Winner kaun hoga? Comment me naam likho — Qazi · Scout · Yung · Gullu · Arishfa</span>";
         }else{
           $("phase").textContent="🎆 Happy New Year 2027";
           $("sub").textContent="Naya saal shuru ho gaya hai";
