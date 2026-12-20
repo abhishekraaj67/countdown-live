@@ -1,0 +1,14 @@
+/* Orbit: satellite dots circling each unit on tilted rings */
+#clock.style-orbit{gap:1.7cqw}
+#clock.style-orbit .unit{position:relative;padding:.7cqw}
+#clock.style-orbit .unit::before{content:"";position:absolute;inset:0;border:1px dashed rgba(150,190,255,.45);border-radius:50%;transform:rotateX(64deg);animation:orbitSpin 7s linear infinite}
+#clock.style-orbit .unit::after{content:"";position:absolute;top:.1cqw;left:50%;width:.62cqw;height:.62cqw;margin-left:-.31cqw;border-radius:50%;background:#8fd0ff;box-shadow:0 0 1cqw #4db2ff;transform-origin:0 4.6cqw;animation:orbitDot 4.5s linear infinite}
+#clock.style-orbit .digit{background:radial-gradient(circle at 35% 30%,rgba(90,150,255,.35),rgba(10,18,40,.88) 70%);border:1px solid rgba(150,200,255,.6);border-radius:50%;aspect-ratio:1;box-shadow:0 0 1.4cqw rgba(80,150,255,.4)}
+#clock.style-orbit .digit::after{display:none}
+#clock.style-orbit .digit span{color:#eaf4ff;text-shadow:0 0 1cqw rgba(110,180,255,.9);font-size:3.4cqw}
+#clock.style-orbit .digit.flip span{animation:orbitPop .5s ease}
+#clock.style-orbit .colon{color:#8fd0ff}
+#clock.style-orbit .ulabel{color:#a9cfff}
+@keyframes orbitSpin{to{transform:rotateX(64deg) rotate(360deg)}}
+@keyframes orbitDot{to{transform:rotate(360deg)}}
+@keyframes orbitPop{0%{transform:scale(.7);opacity:.3}100%{transform:none;opacity:1}}

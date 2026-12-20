@@ -1,0 +1,9 @@
+/* Matrix: falling-number canvas behind glowing green digits */
+#clock.style-matrix .digit{background:rgba(0,12,4,.72);border:1px solid rgba(0,255,120,.5);border-radius:.25cqw;box-shadow:0 0 1.2cqw rgba(0,255,120,.35),inset 0 0 1cqw rgba(0,255,120,.15)}
+#clock.style-matrix .digit::after{display:none}
+#clock.style-matrix .digit::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 .28cqw,rgba(0,0,0,.32) .28cqw .34cqw);pointer-events:none;z-index:2}
+#clock.style-matrix .digit span{font-family:"Courier New",monospace;color:#4dff8f;text-shadow:0 0 .5cqw #00ff78,0 0 1.5cqw rgba(0,255,120,.7)}
+#clock.style-matrix .digit.flip span{animation:matrixGlitch .34s steps(3)}
+#clock.style-matrix .colon{color:#00ff78;text-shadow:0 0 1cqw #00ff78}
+#clock.style-matrix .ulabel{color:#39d97e;font-family:"Courier New",monospace}
+@keyframes matrixGlitch{0%{transform:translateX(-.18cqw);opacity:.35}50%{transform:translateX(.14cqw)}100%{transform:none;opacity:1}}

@@ -28,8 +28,10 @@ function setClock(totalSec){
   const fracs=units.length===4?[d/30,h/24,m/60,s/60]:[h/24,m/60,s/60];
   document.querySelectorAll("#clock .unit").forEach((u,i)=>u.style.setProperty("--p",Math.min(1,fracs[i]||0)));
   vals.forEach((v,i)=>{const str=String(v).padStart(units[i].length,"0");
-    units[i].forEach((span,k)=>{if(span.textContent!==str[k]){span.textContent=str[k];
-      const box=span.parentElement;box.classList.remove("flip");void box.offsetWidth;box.classList.add("flip");}});});
+    units[i].forEach((span,k)=>{if(span.textContent!==str[k]){
+      const box=span.parentElement;box.dataset.old=span.textContent;span.textContent=str[k];
+      box.classList.remove("flip");void box.offsetWidth;box.classList.add("flip");
+      if(i===vals.length-1&&k===units[i].length-1&&window.__tickSfx)window.__tickSfx();}});});
 }
 
 // Top 5 cards
@@ -68,7 +70,7 @@ function tick(){
         else{if(pomo.phase==="long")pomo.cycle=1;else pomo.cycle++;pomo.phase="focus";}
         remaining=(pomo.phase==="focus"?pomo.focus:pomo.phase==="long"?pomo.long:pomo.brk)*60;
         deadline=Date.now()+remaining*1000;phaseText();
-      }else{remaining=0;running=false;$("startBtn").textContent="Start";}
+      }else{remaining=0;running=false;$("startBtn").textContent="Resume";if(window.__finishSfx)window.__finishSfx();}
     }
     setClock(remaining);
   }
@@ -81,19 +83,23 @@ if(mode==="bigg-boss"||mode==="new-year"){
   $("startBtn").classList.remove("hidden");$("resetBtn").classList.remove("hidden");
   if(mode==="timer"){
     $("panel").style.display="flex";
-    $("panelInput").value=+(q.get("minutes")||10);
-    remaining=+$("panelInput").value*60;
-    $("panelInput").addEventListener("change",()=>{if(!running){remaining=Math.max(1,+$("panelInput").value||10)*60;setClock(remaining);}});
+    const totalMin=+(q.get("minutes")||10);
+    $("durH").value=Math.floor(totalMin/60);$("durM").value=totalMin%60;$("durS").value=+(q.get("seconds")||0);
+    const readDuration=()=>Math.max(1,(+$("durH").value||0)*3600+(+$("durM").value||0)*60+(+$("durS").value||0));
+    window.__readDuration=readDuration;
+    remaining=readDuration();
+    ["durH","durM","durS"].forEach(id=>$(id).addEventListener("change",()=>{
+      if(!running){remaining=readDuration();setClock(remaining);}}));
   }else{remaining=pomo.focus*60;phaseText();}
   setClock(remaining);
   $("startBtn").onclick=()=>{
     if(running){running=false;remaining=(deadline-Date.now())/1000;$("startBtn").textContent="Start";}
-    else{running=true;deadline=Date.now()+remaining*1000;$("startBtn").textContent="Pause";}
+    else{running=true;deadline=Date.now()+remaining*1000; $("startBtn").textContent="Pause";}
   };
   $("resetBtn").onclick=()=>{
     running=false;$("startBtn").textContent="Start";
     if(mode==="pomodoro"){pomo.phase="focus";pomo.cycle=1;remaining=pomo.focus*60;phaseText();}
-    else remaining=Math.max(1,+$("panelInput").value||10)*60;
+    else remaining=window.__readDuration?window.__readDuration():600;
     setClock(remaining);
   };
 }

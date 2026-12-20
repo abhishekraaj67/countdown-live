@@ -1,0 +1,10 @@
+/* Liquid: morphing blob panels, flowing gradient digits */
+#clock.style-liquid .digit{background:linear-gradient(160deg,rgba(64,180,255,.28),rgba(140,80,255,.22) 55%,rgba(0,255,200,.18));border:1px solid rgba(160,220,255,.55);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:0 1cqw 2.2cqw rgba(40,120,255,.35),inset 0 .5cqw 1cqw rgba(255,255,255,.35);animation:liquidMorph 6s ease-in-out infinite}
+#clock.style-liquid .digits .digit:nth-child(2){animation-delay:-3s}
+#clock.style-liquid .digit::after{display:none}
+#clock.style-liquid .digit span{background:linear-gradient(180deg,#eaf7ff,#7fd0ff 55%,#c39bff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .25cqw .5cqw rgba(0,90,200,.55))}
+#clock.style-liquid .digit.flip span{animation:liquidSquash .55s cubic-bezier(.2,1.6,.3,1)}
+#clock.style-liquid .colon{color:#7fd0ff}
+#clock.style-liquid .ulabel{color:#a8dcff}
+@keyframes liquidMorph{0%,100%{border-radius:58% 42% 55% 45%/48% 56% 44% 52%}50%{border-radius:44% 56% 42% 58%/56% 44% 58% 42%}}
+@keyframes liquidSquash{0%{transform:scale(1.25,.62);opacity:.4}55%{transform:scale(.88,1.14)}100%{transform:none;opacity:1}}

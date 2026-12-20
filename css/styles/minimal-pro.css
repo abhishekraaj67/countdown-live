@@ -1,0 +1,10 @@
+/* Minimal Pro: elegant thin typography, hairline rules, calm fade */
+#clock.style-minimal-pro{gap:1.15cqw}
+#clock.style-minimal-pro .unit{border-top:1px solid rgba(255,255,255,.28);padding-top:.7cqw}
+#clock.style-minimal-pro .digit{background:none;border:none;box-shadow:none;width:auto;aspect-ratio:auto}
+#clock.style-minimal-pro .digit::after{display:none}
+#clock.style-minimal-pro .digit span{font-family:Hind,system-ui,sans-serif;font-weight:300;font-size:5cqw;color:#f5f2ea;text-shadow:none;letter-spacing:.02em}
+#clock.style-minimal-pro .digit.flip span{animation:proFade .7s ease}
+#clock.style-minimal-pro .colon{color:rgba(255,255,255,.45);font-weight:300;padding-top:1.5cqw;animation:none}
+#clock.style-minimal-pro .ulabel{color:rgba(255,255,255,.55);letter-spacing:.62em;font-size:.58cqw}
+@keyframes proFade{0%{opacity:0;transform:translateY(.45cqw)}100%{opacity:1;transform:none}}

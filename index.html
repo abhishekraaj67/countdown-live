@@ -14,6 +14,19 @@
 <link rel="stylesheet" href="css/countdown.css">
 <link rel="stylesheet" href="css/home.css">
 <link rel="stylesheet" href="css/timer-styles.css">
+<link rel="stylesheet" href="css/styles/split-flap.css">
+<link rel="stylesheet" href="css/styles/slot-machine.css">
+<link rel="stylesheet" href="css/styles/airport-board.css">
+<link rel="stylesheet" href="css/styles/glass-3d.css">
+<link rel="stylesheet" href="css/styles/matrix.css">
+<link rel="stylesheet" href="css/styles/retro-lcd.css">
+<link rel="stylesheet" href="css/styles/liquid.css">
+<link rel="stylesheet" href="css/styles/orbit.css">
+<link rel="stylesheet" href="css/styles/particle.css">
+<link rel="stylesheet" href="css/styles/mechanical.css">
+<link rel="stylesheet" href="css/styles/cyberpunk.css">
+<link rel="stylesheet" href="css/styles/minimal-pro.css">
+<link rel="stylesheet" href="css/dashboard.css">
 </head><body>
 
 <section id="home" aria-label="Home">
@@ -27,18 +40,41 @@
  </div>
 </section>
 <main id="stage">
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
   <header class="topbar"><div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e27a"/><stop offset="1" stop-color="#9a7b1e"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#171106" stroke="rgba(212,175,55,.6)"/><rect x="11" y="17" width="19" height="30" rx="5" fill="url(#lg)"/><rect x="34" y="17" width="19" height="30" rx="5" fill="url(#lg)" opacity=".82"/><rect x="11" y="30" width="42" height="4" fill="#0a0805"/></svg><div class="wordmark">Countdown Live<small id="kickerSub">Grand Finale</small></div></div><div class="topright"><div class="livepill"><i></i>Live</div><button id="fsBtn" aria-label="Fullscreen landscape"><svg viewBox="0 0 24 24" fill="none" stroke="#f6e27a" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="menuBtn" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div></header>
   <nav id="menuPanel" aria-label="Controls">
     <h3>Event</h3><div class="menurow" id="eventBar"></div>
-    <h3>Timer Style</h3><div id="styleBar"></div>
+    <h3>Timer Style</h3><div id="styleGallery" role="group" aria-label="Timer styles"></div>
     <h3>Sound</h3>
     <div class="controls">
       <button id="soundBtn">BGM + Ambience</button>
       <button id="noiseBtn">White Noise</button>
+      <button id="muteBtn" aria-pressed="false">Mute</button>
+    </div>
+    <div class="settings-grid" style="margin-top:.55cqw">
+      <label for="volRange">Volume</label><input id="volRange" type="range" min="0" max="100" value="80">
+    </div>
+    <h3>Live / OBS</h3>
+    <div class="settings-grid">
+      <label for="obsSize">Timer size</label><input id="obsSize" type="range" min="40" max="220" value="100">
+      <label for="obsX">Position X</label><input id="obsX" type="range" min="5" max="95" value="50">
+      <label for="obsY">Position Y</label><input id="obsY" type="range" min="5" max="95" value="50">
+      <label for="obsColor">Timer colour</label><input id="obsColor" type="color" value="#f6e27a">
+      <label for="obsFont">Typography</label><select id="obsFont"><option value="">Default</option><option value="Archivo,sans-serif">Archivo</option><option value="Hind,sans-serif">Hind</option><option value="'Courier New',monospace">Mono</option></select>
+    </div>
+    <div class="controls" style="margin-top:.55cqw">
+      <button id="transparentBtn" aria-pressed="false">Transparent BG</button>
+      <button id="obsBtn">OBS Mode</button>
+      <button id="copyObsBtn">Copy OBS Link</button>
     </div>
     <h3 id="timerHead" class="hidden">Timer</h3>
     <div class="controls">
-      <span class="panel" id="panel"><label id="panelLabel">Minutes</label><input id="panelInput" type="number" min="1" value="10"></span>
+      <span class="panel duration-row" id="panel">
+        <input id="durH" type="number" min="0" max="99" value="0" aria-label="Hours"><span>h</span>
+        <input id="durM" type="number" min="0" max="59" value="10" aria-label="Minutes"><span>m</span>
+        <input id="durS" type="number" min="0" max="59" value="0" aria-label="Seconds"><span>s</span>
+        <input id="panelInput" type="number" min="1" value="10" class="hidden" aria-hidden="true" tabindex="-1">
+      </span>
       <button id="startBtn" class="hidden">Start</button>
       <button id="resetBtn" class="hidden">Reset</button>
     </div>
@@ -47,16 +83,21 @@
   <h1 id="title">Grand Finale</h1><div class="rule"><i></i></div>
   <div class="sub" id="sub"></div>
   <div id="phase"></div>
-  <div id="clock" aria-label="countdown timer"></div>
+  <div id="clock" role="timer" aria-label="countdown timer"></div>
   <section class="cards" id="cards"></section>
   <div class="ticker" id="ticker"></div><div class="note" id="note"></div>
   <div class="small" id="small"></div>
 </main>
 <div id="rotateHint"><div class="ricon">📱</div><div>Phone ghumao — landscape me bada dikhega</div><button id="rotateFsBtn">Landscape Fullscreen</button></div>
 <script src="js/config.js"></script>
+<script src="js/modules/styles-registry.js"></script>
+<script src="js/modules/settings.js"></script>
 <script src="js/home.js"></script>
 <script src="js/countdown.js"></script>
 <script src="js/votes.js"></script>
+<script src="js/modules/effects.js"></script>
+<script src="js/modules/gallery.js"></script>
+<script src="js/modules/obs.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/sound.js"></script>
 </body></html>

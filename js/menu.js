@@ -1,20 +1,41 @@
 // Timer style switcher + hamburger menu + fullscreen/live mode
-const STYLES=[["flip","Flip Card"],["neon","Neon Ring"],["minimal","Minimal"],["gold","Gold Box"],["ring","Progress Ring"],["led","Digital LED"]];
-let curStyle=STYLES.some(s=>s[0]===q.get("style"))?q.get("style"):"flip";
+let curStyle=STYLES.some(s=>s[0]===q.get("style"))?q.get("style")
+  :(STYLES.some(s=>s[0]===Settings.data.style)?Settings.data.style:"flip");
 function applyStyle(name){
   curStyle=name;
   clockEl.className="style-"+name;
-  document.querySelectorAll("#styleBar button").forEach(b=>b.classList.toggle("on",b.dataset.style===name));
+  markStyleGallery(name);Fx.set(FX_STYLES[name]||null);Settings.set("style",name);
   const u=new URL(location.href);u.searchParams.set("style",name);history.replaceState(null,"",u);
 }
-STYLES.forEach(([id,label])=>{
-  const b=document.createElement("button");b.textContent=label;b.dataset.style=id;
-  b.onclick=()=>applyStyle(id);$("styleBar").appendChild(b);
-});
+buildStyleGallery(applyStyle);
 applyStyle(curStyle);
+applyObsFromParams();
+// Settings panel wiring (persistent)
+(function(){
+ const s=Settings.data;
+ const bind=(id,key,fmt)=>{const el=$(id);if(!el)return;
+   el.addEventListener("input",()=>{Settings.set(key,fmt(el.value));applyObsFromParams();});};
+ $("obsSize").value=Math.round((s.obsScale||1)*100);
+ $("obsX").value=s.obsX??50;$("obsY").value=s.obsY??50;$("obsColor").value=s.obsColor||"#f6e27a";
+ bind("obsSize","obsScale",v=>v/100);bind("obsX","obsX",Number);bind("obsY","obsY",Number);
+ $("obsColor").addEventListener("input",e=>{Settings.set("obsColor",e.target.value);
+   document.body.classList.add("obs-color");applyObsFromParams();});
+ $("obsFont").addEventListener("change",e=>{clockEl.style.fontFamily=e.target.value;
+   clockEl.querySelectorAll(".digit span").forEach(sp=>sp.style.fontFamily=e.target.value);});
+ const tb=$("transparentBtn");
+ const syncT=()=>{tb.classList.toggle("on",!!Settings.data.transparent);
+   tb.setAttribute("aria-pressed",!!Settings.data.transparent);
+   document.body.classList.toggle("transparent",!!Settings.data.transparent);};
+ tb.onclick=()=>{Settings.set("transparent",!Settings.data.transparent);syncT();};syncT();
+ $("obsBtn").onclick=()=>{document.body.classList.add("live","obs-only");setMenu(false);};
+ $("copyObsBtn").onclick=async e=>{try{await navigator.clipboard.writeText(obsUrl());
+   e.target.textContent="Link Copied ✓";}catch(_){e.target.textContent=obsUrl();}
+   setTimeout(()=>e.target.textContent="Copy OBS Link",2200);};
+})();
 // ===== Hamburger menu: saare controls yahi, screen saaf =====
 const menuBtn=$("menuBtn"),menuPanel=$("menuPanel");
 function setMenu(open){menuPanel.classList.toggle("open",open);menuBtn.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",open);}
+if(q.get("menu")==="1")setMenu(true);
 menuBtn.onclick=e=>{e.stopPropagation();setMenu(!menuPanel.classList.contains("open"));};
 menuPanel.addEventListener("click",e=>e.stopPropagation());
 document.addEventListener("click",()=>setMenu(false));

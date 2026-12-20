@@ -1,0 +1,15 @@
+/* Mechanical: brass gears turning behind riveted steel plates */
+#clock.style-mechanical .unit{position:relative}
+#clock.style-mechanical .unit::before,#clock.style-mechanical .unit::after{content:"";position:absolute;width:5.4cqw;height:5.4cqw;border-radius:50%;background:repeating-conic-gradient(#b08a3e 0 14deg,#6e541f 14deg 28deg);-webkit-mask:radial-gradient(circle,transparent 34%,#000 35%,#000 72%,transparent 73%);mask:radial-gradient(circle,transparent 34%,#000 35%,#000 72%,transparent 73%);opacity:.75;z-index:0}
+#clock.style-mechanical .unit::before{top:-1.7cqw;left:-1.5cqw;animation:gearTurn 9s linear infinite}
+#clock.style-mechanical .unit::after{bottom:.4cqw;right:-1.6cqw;animation:gearTurnRev 7s linear infinite}
+#clock.style-mechanical .digits{position:relative;z-index:1}
+#clock.style-mechanical .digit{background:linear-gradient(160deg,#4a4f55,#26292e 60%,#17191d);border:1px solid #7d838c;border-radius:.4cqw;box-shadow:0 .8cqw 1.6cqw rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.35)}
+#clock.style-mechanical .digit::after{height:1px;background:rgba(0,0,0,.7)}
+#clock.style-mechanical .digit span{color:#f3d98b;text-shadow:0 .12cqw .25cqw #000}
+#clock.style-mechanical .digit.flip span{animation:mechTick .32s cubic-bezier(.2,1.8,.3,1)}
+#clock.style-mechanical .colon{color:#c9a44e}
+#clock.style-mechanical .ulabel{color:#cbb27a;position:relative;z-index:1}
+@keyframes gearTurn{to{transform:rotate(360deg)}}
+@keyframes gearTurnRev{to{transform:rotate(-360deg)}}
+@keyframes mechTick{0%{transform:translateY(-16%)}100%{transform:none}}

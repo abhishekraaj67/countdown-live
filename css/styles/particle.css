@@ -1,0 +1,8 @@
+/* Particle: canvas particles gather around glowing digits */
+#clock.style-particle .digit{background:rgba(8,10,24,.55);border:1px solid rgba(170,160,255,.4);border-radius:1cqw;box-shadow:0 0 1.6cqw rgba(130,110,255,.35)}
+#clock.style-particle .digit::after{display:none}
+#clock.style-particle .digit span{color:#f0edff;text-shadow:0 0 .5cqw #a99bff,0 0 1.6cqw rgba(140,120,255,.85)}
+#clock.style-particle .digit.flip span{animation:particleBurst .6s ease}
+#clock.style-particle .colon{color:#b7aaff;text-shadow:0 0 1cqw #8f7fff}
+#clock.style-particle .ulabel{color:#c3baff}
+@keyframes particleBurst{0%{transform:scale(1.35);opacity:.25;filter:blur(.14cqw)}100%{transform:none;opacity:1;filter:none}}

@@ -1,0 +1,9 @@
+/* Cyberpunk: clipped neon panels, magenta/cyan glitch */
+#clock.style-cyberpunk .digit{background:linear-gradient(150deg,rgba(255,0,140,.16),rgba(0,10,26,.92) 55%,rgba(0,240,255,.14));border:1px solid #ff2e9a;border-radius:0;clip-path:polygon(0 0,calc(100% - 1.1cqw) 0,100% 1.1cqw,100% 100%,1.1cqw 100%,0 calc(100% - 1.1cqw));box-shadow:0 0 1.4cqw rgba(255,0,140,.45)}
+#clock.style-cyberpunk .digit::after{display:none}
+#clock.style-cyberpunk .digit::before{content:"";position:absolute;left:0;right:0;bottom:0;height:.32cqw;background:linear-gradient(90deg,#ff2e9a,#00f0ff);z-index:2}
+#clock.style-cyberpunk .digit span{color:#fff;font-style:italic;text-shadow:.16cqw 0 #ff2e9a,-.16cqw 0 #00f0ff,0 0 1.2cqw rgba(0,240,255,.7)}
+#clock.style-cyberpunk .digit.flip span{animation:cyberGlitch .36s steps(3)}
+#clock.style-cyberpunk .colon{color:#00f0ff;text-shadow:0 0 1.1cqw #00f0ff}
+#clock.style-cyberpunk .ulabel{color:#ff7ac0;letter-spacing:.4em}
+@keyframes cyberGlitch{0%{transform:translate(-.22cqw,.1cqw) skewX(-8deg);opacity:.4}50%{transform:translate(.18cqw,-.08cqw) skewX(6deg)}100%{transform:none;opacity:1}}

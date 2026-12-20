@@ -1,0 +1,9 @@
+/* Slot Machine: rolling number reels with overshoot settle */
+#clock.style-slot-machine .digit{background:linear-gradient(180deg,#1a0505,#3a0d0d 18%,#5c1414 50%,#3a0d0d 82%,#1a0505);border:.22cqw solid #d4af37;border-radius:.9cqw;box-shadow:0 0 1.6cqw rgba(212,175,55,.45),inset 0 1.2cqw 1.2cqw rgba(0,0,0,.8),inset 0 -1.2cqw 1.2cqw rgba(0,0,0,.8)}
+#clock.style-slot-machine .digit::after{display:none}
+#clock.style-slot-machine .digit::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.75),transparent 32%,transparent 68%,rgba(0,0,0,.75));z-index:2;pointer-events:none}
+#clock.style-slot-machine .digit span{color:#ffe98a;text-shadow:0 0 1cqw rgba(255,200,60,.8)}
+#clock.style-slot-machine .digit.flip span{animation:reelRoll .55s cubic-bezier(.2,1.4,.3,1)}
+#clock.style-slot-machine .colon{color:#ffd34d;animation:blink 1s steps(1) infinite}
+#clock.style-slot-machine .ulabel{color:#e8c96a}
+@keyframes reelRoll{0%{transform:translateY(-115%);filter:blur(.12cqw)}60%{transform:translateY(9%)}100%{transform:none;filter:none}}

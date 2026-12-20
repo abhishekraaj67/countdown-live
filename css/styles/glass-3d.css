@@ -1,0 +1,15 @@
+/* Glass 3D: floating glassmorphism panels with slow levitation */
+#clock.style-glass-3d{perspective:70cqw}
+#clock.style-glass-3d .unit{animation:glassFloat 5s ease-in-out infinite}
+#clock.style-glass-3d .unit:nth-child(3){animation-delay:-1.6s}
+#clock.style-glass-3d .unit:nth-child(5){animation-delay:-3.2s}
+#clock.style-glass-3d .unit:nth-child(7){animation-delay:-4.4s}
+#clock.style-glass-3d .digit{background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 55%,rgba(140,200,255,.12));border:1px solid rgba(255,255,255,.45);border-radius:1.1cqw;backdrop-filter:blur(.6cqw);-webkit-backdrop-filter:blur(.6cqw);box-shadow:0 1.4cqw 2.6cqw rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.12);transform:rotateX(7deg) rotateY(-5deg)}
+#clock.style-glass-3d .digit::after{display:none}
+#clock.style-glass-3d .digit::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.35),transparent 42%);pointer-events:none}
+#clock.style-glass-3d .digit span{color:#fff;text-shadow:0 .3cqw .8cqw rgba(30,80,140,.55)}
+#clock.style-glass-3d .digit.flip span{animation:glassPop .5s cubic-bezier(.2,1.5,.3,1)}
+#clock.style-glass-3d .colon{color:rgba(255,255,255,.85)}
+#clock.style-glass-3d .ulabel{color:#cfe6ff}
+@keyframes glassFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-.55cqw)}}
+@keyframes glassPop{0%{transform:scale(.72) translateY(.5cqw);opacity:.3}100%{transform:none;opacity:1}}
