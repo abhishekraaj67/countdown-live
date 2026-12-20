@@ -1,7 +1,7 @@
 # Countdown Live
 
 Reusable minimal premium countdown site for live streams.
-Live: https://abhishekraaj67.github.io/countdown-live/
+Live: https://countdown-live.bholu12.workers.dev/
 
 ## Presets
 - `?event=bigg-boss` — Grand Finale countdown (default), Top 5 photo + unofficial voting trend
